@@ -49,14 +49,14 @@
       if (b) setPortal(b.dataset.portal);
     });
 
-    $('demoChips').addEventListener('click', (e) => {
-      const b = e.target.closest('[data-email]');
-      if (!b) return;
-      setPortal(b.dataset.portal);
-      $('email').value = b.dataset.email;
-      $('password').value = 'Demo@1234';
-      hideAlert(alertBox);
-    });
+    // $('demoChips').addEventListener('click', (e) => {
+    //   const b = e.target.closest('[data-email]');
+    //   if (!b) return;
+    //   setPortal(b.dataset.portal);
+    //   $('email').value = b.dataset.email;
+    //   $('password').value = 'Demo@1234';
+    //   hideAlert(alertBox);
+    // });
 
     // already logged in? show a notice instead of the form being useless
     Rms.getUser().then((u) => {
