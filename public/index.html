@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spice Garden Restaurant | Order Food Online</title>
+  <meta name="description" content="Order delicious food online for dine-in, takeaway or home delivery.">
+  <link rel="icon" href="/assets/images/logo-placeholder.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="home">
+
+  <header id="site-header"></header>
+  <div class="weekend-banner hidden" id="weekendBanner"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <span class="hero-badge" id="heroStatus">Welcome</span>
+        <h1>Delicious food, served fresh to your table or your door</h1>
+        <p class="lead">Browse our menu, order in a few clicks, pay your way and track your rider live on the map.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/menu.html">Order Now</a>
+          <a class="btn btn-light" href="/dashboard/customer#reservations">Reserve a Table</a>
+        </div>
+        <div class="hero-types"><span>🍽️ Dine-in</span><span>🥡 Takeaway</span><span>🛵 Home Delivery</span></div>
+      </div>
+    </section>
+
+    <!-- INFO STRIP -->
+    <section class="info-strip">
+      <div class="container info-grid">
+        <div class="info-card"><span class="ico">🕘</span><div><h4>Opening Hours</h4><p id="hoursText">Every day</p></div></div>
+        <div class="info-card"><span class="ico">🏷️</span><div><h4>Weekend Offer</h4><p><span data-weekend-percent>40</span>% off every Saturday and Sunday</p></div></div>
+        <div class="info-card"><span class="ico">📍</span><div><h4>Live Tracking</h4><p>Follow your rider on the map</p></div></div>
+        <div class="info-card"><span class="ico">🔒</span><div><h4>Secure Payment</h4><p>Wallets, bank or cash on delivery</p></div></div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Our Menu</span>
+          <h2>Explore Food Categories</h2>
+          <p class="muted">From crispy fast food to traditional favourites and sweet treats.</p>
+        </div>
+        <div class="grid-cats" id="catGrid"><div class="loading">Loading categories…</div></div>
+      </div>
+    </section>
+
+   
+<!-- FEATURED -->
+<section class="section section-alt" id="featured">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Chef's Picks</span>
+      <h2>Featured Dishes</h2>
+      <p class="muted">Our most loved dishes, cooked fresh when you order.</p>
+    </div>
+
+    <div class="featured-carousel">
+      <button class="featured-arrow featured-prev"
+              id="featuredPrev"
+              type="button"
+              aria-label="Previous dishes">
+        &#10094;
+      </button>
+
+      <div class="featured-viewport" id="featuredViewport">
+        <div class="grid-food featured-track" id="featuredGrid">
+          <div class="loading">Loading dishes...</div>
+        </div>
+      </div>
+
+      <button class="featured-arrow featured-next"
+              id="featuredNext"
+              type="button"
+              aria-label="Next dishes">
+        &#10095;
+      </button>
+    </div>
+
+    <p class="text-center" style="margin-top:30px">
+      <a class="btn btn-outline" href="/menu.html">View Full Menu</a>
+    </p>
+  </div>
+</section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Simple &amp; Fast</span><h2>How It Works</h2></div>
+        <div class="steps">
+          <div class="step"><div class="num">1</div><h4>Choose</h4><p>Pick your favourite dishes from the menu and add them to the cart.</p></div>
+          <div class="step"><div class="num">2</div><h4>Order &amp; Pay</h4><p>Select dine-in, takeaway or delivery and pay online or in cash.</p></div>
+          <div class="step"><div class="num">3</div><h4>We Cook</h4><p>Our chef prepares your food fresh and the team hands it over.</p></div>
+          <div class="step"><div class="num">4</div><h4>Enjoy</h4><p>Track your rider live, enjoy your food and leave feedback.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYMENTS -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Easy Payments</span><h2>Pay The Way You Like</h2></div>
+        <div class="pay-row">
+          <span class="pay-chip">JazzCash</span><span class="pay-chip">Easypaisa</span><span class="pay-chip">SadaPay</span>
+          <span class="pay-chip">Bank Account</span><span class="pay-chip">Cash on Delivery</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Testimonials</span><h2>What Our Customers Say</h2></div>
+        <div class="rating-summary" id="ratingSummary"></div>
+        <div class="grid-reviews" id="reviewGrid"><div class="loading">Loading reviews…</div></div>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta-band">
+      <div class="container">
+        <h2>Hungry? Your meal is a few clicks away.</h2>
+        <p>Create a free account and place your first order today.</p>
+        <a class="btn btn-light" href="/menu.html">Start Ordering</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

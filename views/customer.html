@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Dashboard | Customer</title>
+  <link rel="icon" href="/assets/images/logo-placeholder.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="dash-main">
+    <header class="dash-top" id="topbar"></header>
+    <main class="dash-content">
+
+      <!-- OVERVIEW -->
+      <section class="dash-section" id="sec-overview">
+        <div class="stat-grid" id="statGrid"></div>
+        <div class="panel">
+          <div class="panel-head"><h3>Active orders</h3><a class="btn btn-primary btn-sm" href="/menu.html">+ Order food</a></div>
+          <div id="activeOrders"><div class="loading">Loading…</div></div>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section class="dash-section hidden" id="sec-orders">
+        <div id="orderListView">
+          <div class="panel">
+            <div class="panel-head"><h3>My orders</h3><a class="btn btn-primary btn-sm" href="/menu.html">+ New order</a></div>
+            <div id="orderList"><div class="loading">Loading…</div></div>
+          </div>
+        </div>
+
+        <div id="orderDetailView" class="hidden">
+          <p><a href="#orders" class="btn btn-outline btn-sm">← All orders</a></p>
+          <div class="panel" id="odHead"></div>
+          <div class="two-col">
+            <div>
+              <div class="panel"><h3>Order progress</h3><div id="odTimeline"></div></div>
+              <div class="panel hidden" id="odTrackPanel">
+                <h3>Delivery tracking</h3>
+                <div id="odTrackInfo"></div>
+                <div id="trackMap" class="map-box"></div>
+              </div>
+            </div>
+            <div>
+              <div class="panel"><h3>Items &amp; bill</h3><div id="odItems"></div></div>
+              <div class="panel" id="odActions"></div>
+              <div class="panel hidden" id="odReview"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESERVATIONS -->
+      <section class="dash-section hidden" id="sec-reservations">
+        <div class="two-col">
+          <div class="panel">
+            <h3>Reserve a table</h3>
+            <div class="form-alert error hidden" id="resAlert"></div>
+            <div class="form-row">
+              <div class="form-group"><label for="resDate">Date</label><input class="input" type="date" id="resDate"></div>
+              <div class="form-group"><label for="resTime">Time</label><select class="input" id="resTime"></select></div>
+            </div>
+            <div class="form-group"><label for="resGuests">Number of guests</label><input class="input" type="number" id="resGuests" min="1" max="12" value="2"></div>
+            <button class="btn btn-outline" type="button" id="findTables">Find available tables</button>
+            <div id="tableGrid"></div>
+            <div class="form-group hidden" id="resNotesBox"><label for="resNotes">Notes (optional)</label><input class="input" id="resNotes" maxlength="255" placeholder="Birthday, high chair, window seat…"></div>
+            <button class="btn btn-primary hidden" type="button" id="bookTable">Confirm reservation</button>
+            <p class="field-hint">A table is held for 2 hours. Pink/grey tables are already booked at that time.</p>
+          </div>
+          <div class="panel"><h3>My reservations</h3><div id="resList"><div class="loading">Loading…</div></div></div>
+        </div>
+      </section>
+
+      <!-- COMPLAINTS -->
+      <section class="dash-section hidden" id="sec-complaints">
+        <div class="two-col">
+          <div class="panel">
+            <h3>Report a problem</h3>
+            <div class="form-alert error hidden" id="cmpAlert"></div>
+            <form id="complaintForm" novalidate>
+              <div class="form-group"><label for="cmpOrder">Related order (optional)</label><select class="input" id="cmpOrder"><option value="">— Not about a specific order —</option></select></div>
+              <div class="form-group"><label for="cmpSubject">Subject</label><input class="input" id="cmpSubject" maxlength="150" required></div>
+              <div class="form-group"><label for="cmpMessage">What went wrong?</label><textarea class="input" id="cmpMessage" maxlength="2000" required></textarea></div>
+              <button class="btn btn-primary" type="submit">Send complaint</button>
+            </form>
+          </div>
+          <div class="panel"><h3>My complaints</h3><div id="cmpList"><div class="loading">Loading…</div></div></div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="dash-section hidden" id="sec-profile">
+        <div class="two-col">
+          <div class="panel">
+            <h3>My details</h3>
+            <div class="form-alert hidden" id="profAlert"></div>
+            <form id="profileForm" novalidate>
+              <div class="form-row">
+                <div class="form-group"><label for="pFirst">First name</label><input class="input" id="pFirst" maxlength="50"></div>
+                <div class="form-group"><label for="pLast">Last name</label><input class="input" id="pLast" maxlength="50"></div>
+              </div>
+              <div class="form-group"><label>Email (cannot be changed)</label><input class="input" id="pEmail" disabled></div>
+              <div class="form-group"><label for="pPhone">Mobile number</label><input class="input" id="pPhone" maxlength="20"></div>
+              <div class="form-group"><label for="pAddress">Saved delivery address</label><input class="input" id="pAddress" maxlength="255" placeholder="House, street, area, city"></div>
+              <button class="btn btn-primary" type="submit">Save changes</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3>Change password</h3>
+            <div class="form-alert hidden" id="pwAlert"></div>
+            <form id="passwordForm" novalidate>
+              <div class="form-group"><label for="pwCurrent">Current password</label><input class="input" type="password" id="pwCurrent" autocomplete="current-password"></div>
+              <div class="form-group"><label for="pwNew">New password</label><input class="input" type="password" id="pwNew" autocomplete="new-password"><div class="field-hint">At least 8 characters with a letter and a number.</div></div>
+              <button class="btn btn-primary" type="submit">Change password</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/js/dashboard.js"></script>
+<script src="/js/customer.js"></script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard</title>
+  <link rel="icon" href="/assets/images/logo-placeholder.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/staff.css">
+  <link rel="stylesheet" href="/css/office.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="dash-main">
+    <header class="dash-top" id="topbar"></header>
+    <main class="dash-content">
+
+      <!-- OVERVIEW -->
+      <section class="dash-section" id="sec-overview">
+        <div class="stat-grid" id="adStats"><div class="loading">Loading…</div></div>
+        <div class="panel"><h3>⚠️ Needs your attention</h3><div id="adAlerts"></div></div>
+        <div class="two-col">
+          <div class="panel"><h3>Sales: last 7 days</h3><div id="adChart"></div></div>
+          <div class="panel"><h3>🏆 Best sellers (7 days)</h3><div id="adTop"></div></div>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section class="dash-section hidden" id="sec-orders">
+        <div class="panel">
+          <div class="toolbar">
+            <input class="input grow" id="oQ" placeholder="Search order no., customer name or phone…" maxlength="50">
+            <select class="input" id="oStatus">
+              <option value="">All statuses</option><option value="active">Active (in progress)</option>
+              <option value="placed">Placed</option><option value="accepted">Accepted</option><option value="preparing">Preparing</option>
+              <option value="ready">Ready</option><option value="out_for_delivery">On the way</option><option value="served">Served</option>
+              <option value="delivered">Delivered</option><option value="cancelled">Cancelled</option><option value="failed">Failed</option>
+            </select>
+            <select class="input" id="oType"><option value="">All types</option><option value="dine_in">Dine-in</option><option value="takeaway">Takeaway</option><option value="delivery">Delivery</option></select>
+            <input class="input" type="date" id="oFrom" title="From date">
+            <input class="input" type="date" id="oTo" title="To date">
+            <button class="btn btn-primary btn-sm" id="oSearch" type="button">Search</button>
+          </div>
+          <div class="muted small" id="ordersCount" style="margin-bottom:8px"></div>
+          <div class="table-wrap"><table class="table">
+            <thead><tr><th>Placed</th><th>Order</th><th>Customer</th><th>Type</th><th>Status</th><th>Payment</th><th>Rider</th><th>Total</th><th></th></tr></thead>
+            <tbody id="ordersBody"><tr><td colspan="9">Loading…</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- DELIVERIES -->
+      <section class="dash-section hidden" id="sec-deliveries">
+        <div class="panel"><h3>🛵 Active deliveries</h3><div id="dlActive"><div class="loading">Loading…</div></div></div>
+        <div class="two-col">
+          <div class="panel"><h3>Riders</h3><div id="dlRiders"></div></div>
+          <div class="panel">
+            <h3>⚠️ Failed deliveries (last 30 days)</h3>
+            <p class="muted small">Rule: a customer who does not receive a correctly prepared and dispatched order can be blocked after you verify the rider's report.</p>
+            <div id="dlFailed"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU -->
+      <section class="dash-section hidden" id="sec-menu">
+        <div class="panel">
+          <div class="panel-head"><h3>Categories</h3><button class="btn btn-primary btn-sm" id="addCatBtn" type="button">+ Add category</button></div>
+          <div class="table-wrap"><table class="table">
+            <thead><tr><th>Category</th><th>Image file</th><th>Order</th><th>Dishes</th><th>Status</th><th></th></tr></thead>
+            <tbody id="catBody"><tr><td colspan="6">Loading…</td></tr></tbody></table></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Dishes</h3><button class="btn btn-primary btn-sm" id="addItemBtn" type="button">+ Add dish</button></div>
+          <div class="toolbar">
+            <input class="input grow" id="miSearch" placeholder="Search dish…" maxlength="50">
+            <select class="input" id="miCat"><option value="">All categories</option></select>
+            <select class="input" id="miFilter">
+              <option value="">All dishes</option><option value="available">Available</option><option value="off">Switched off</option>
+              <option value="blocked">Hidden: no stock</option><option value="featured">Featured</option>
+            </select>
+          </div>
+          <div class="table-wrap"><table class="table">
+            <thead><tr><th>Dish</th><th>Price</th><th>Time</th><th>Status</th><th>Recipe</th><th>Actions</th></tr></thead>
+            <tbody id="itemBody"><tr><td colspan="6">Loading…</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- TABLES -->
+      <section class="dash-section hidden" id="sec-tables">
+        <div class="panel">
+          <div class="panel-head"><h3>Dining tables</h3><button class="btn btn-primary btn-sm" id="addTableBtn" type="button">+ Add table</button></div>
+          <div class="tile-grid" id="tableGrid"><div class="loading">Loading…</div></div>
+        </div>
+      </section>
+
+      <!-- RESERVATIONS -->
+      <section class="dash-section hidden" id="sec-reservations">
+        <div class="panel">
+          <div class="toolbar">
+            <select class="input" id="rsScope"><option value="upcoming">Upcoming reservations</option><option value="all">All reservations</option></select>
+            <select class="input" id="rsStatus"><option value="">Any status</option><option value="confirmed">Confirmed</option><option value="pending">Pending</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select>
+            <input class="input" type="date" id="rsDate" title="Date">
+            <input class="input grow" id="rsQ" placeholder="Customer name, phone or email…" maxlength="50">
+            <button class="btn btn-primary btn-sm" id="rsSearch" type="button">Search</button>
+          </div>
+          <div class="table-wrap"><table class="table">
+            <thead><tr><th>Date</th><th>Time</th><th>Table</th><th>Customer</th><th>Guests</th><th>Status</th><th>Notes</th><th></th></tr></thead>
+            <tbody id="resBody"><tr><td colspan="8">Loading…</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- FEEDBACK AND COMPLAINTS -->
+      <section class="dash-section hidden" id="sec-feedback">
+        <div class="stat-grid" id="fbStats"></div>
+        <div class="panel">
+          <div class="panel-head"><h3>⭐ Customer feedback</h3>
+            <label class="small"><input type="checkbox" id="fbLow"> Show only low ratings (2 stars or less)</label></div>
+          <div id="fbList"><div class="loading">Loading…</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>💬 Complaints</h3>
+            <select class="input" id="cpStatus" style="width:auto"><option value="">All</option><option value="open">Open</option><option value="in_review">In review</option><option value="resolved">Resolved</option></select></div>
+          <div id="cpList"><div class="loading">Loading…</div></div>
+        </div>
+      </section>
+
+      <!-- CUSTOMERS -->
+      <section class="dash-section hidden" id="sec-customers">
+        <div class="panel">
+          <div class="toolbar">
+            <input class="input grow" id="cuQ" placeholder="Search name, email or phone…" maxlength="50">
+            <button class="btn btn-primary btn-sm" id="cuSearch" type="button">Search</button>
+          </div>
+          <div class="table-wrap"><table class="table">
+            <thead><tr><th>Customer</th><th>Phone</th><th>Orders</th><th>Spent</th><th>Joined</th><th>Last login</th><th>Status</th><th></th></tr></thead>
+            <tbody id="cuBody"><tr><td colspan="8">Loading…</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- STAFF -->
+      <section class="dash-section hidden" id="sec-staff">
+        <div class="panel">
+          <div class="panel-head"><h3>Staff accounts</h3><button class="btn btn-primary btn-sm" id="addStaffBtn" type="button">+ Create staff account</button></div>
+          <p class="muted small">Only the admin can create staff and admin accounts. Accounts are never deleted (so old orders keep their history); deactivate them instead.</p>
+          <div class="table-wrap"><table class="table">
+            <thead><tr><th>Name</th><th>Role</th><th>Email</th><th>Phone</th><th>Last login</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="staffBody"><tr><td colspan="7">Loading…</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- PERFORMANCE -->
+      <section class="dash-section hidden" id="sec-performance">
+        <div class="panel">
+          <div class="panel-head"><h3>Staff performance</h3>
+            <select class="input" id="pfDays" style="width:auto"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div>
+          <div id="pfBody"><div class="loading">Loading…</div></div>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="dash-section hidden" id="sec-reports">
+        <div class="panel">
+          <div class="toolbar">
+            <label class="small">From <input class="input" type="date" id="rpFrom"></label>
+            <label class="small">To <input class="input" type="date" id="rpTo"></label>
+            <button class="btn btn-primary btn-sm" id="rpGo" type="button">Show report</button>
+            <button class="btn btn-outline btn-sm" data-range="7" type="button">Last 7 days</button>
+            <button class="btn btn-outline btn-sm" data-range="30" type="button">Last 30 days</button>
+            <button class="btn btn-outline btn-sm" data-range="90" type="button">Last 90 days</button>
+            <button class="btn btn-outline btn-sm" id="rpPrint" type="button">🖨️ Print</button>
+            <button class="btn btn-outline btn-sm" id="rpCsv" type="button">⬇ Download CSV</button>
+          </div>
+          <div id="rpBody"><div class="loading">Loading…</div></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="dash-section hidden" id="sec-settings">
+        <form id="settingsForm" novalidate>
+          <div class="form-alert hidden" id="stAlert"></div>
+          <div class="two-col">
+            <div>
+              <div class="panel">
+                <h3>Restaurant</h3>
+                <div class="form-group"><label for="stName">Restaurant name</label><input class="input" id="stName" maxlength="80"></div>
+                <div class="form-row">
+                  <div class="form-group"><label for="stPhone">Phone</label><input class="input" id="stPhone" maxlength="30"></div>
+                  <div class="form-group"><label for="stAddress">Address</label><input class="input" id="stAddress" maxlength="200"></div>
+                </div>
+                <div class="form-group"><label for="stPolicy">Policy notice (shown in the website footer)</label>
+                  <textarea class="input" id="stPolicy" maxlength="500"></textarea></div>
+              </div>
+              <div class="panel">
+                <h3>Opening hours</h3>
+                <div class="form-row">
+                  <div class="form-group"><label for="stOpen">Opens at</label><input class="input" id="stOpen" maxlength="5" placeholder="09:00"></div>
+                  <div class="form-group"><label for="stClose">Closes at</label><input class="input" id="stClose" maxlength="5" placeholder="24:00"></div>
+                </div>
+                <p class="field-hint">Use 24-hour format. Write <b>24:00</b> for midnight.</p>
+                <div class="setting-row"><div>Accept orders only during opening hours<small>Turn off while testing at night</small></div>
+                  <label class="switch"><input type="checkbox" id="stEnforce"><span class="slider"></span></label></div>
+              </div>
+            </div>
+            <div>
+              <div class="panel">
+                <h3>Prices and offers</h3>
+                <div class="form-row">
+                  <div class="form-group"><label for="stWeekend">Weekend discount (%)</label><input class="input" type="number" id="stWeekend" min="0" max="100" step="any"></div>
+                  <div class="form-group"><label for="stTax">Tax (%)</label><input class="input" type="number" id="stTax" min="0" max="50" step="any"></div>
+                </div>
+                <div class="form-group"><label for="stFee">Delivery fee (Rs.)</label><input class="input" type="number" id="stFee" min="0" max="5000" step="any"></div>
+                <p class="field-hint">The weekend discount is applied automatically on Saturday and Sunday.</p>
+              </div>
+              <div class="panel">
+                <h3>Payment methods</h3>
+                <div class="setting-row"><div>Demo payment mode<small>Online methods work in demo mode only (no real gateway is connected). If off, customers can only pay cash.</small></div>
+                  <label class="switch"><input type="checkbox" id="stDemo"><span class="slider"></span></label></div>
+                <div class="setting-row"><div>JazzCash <small id="gwTxtJazzcash"></small></div><label class="switch"><input type="checkbox" id="gwJazzcash" data-gw="gwTxtJazzcash"><span class="slider"></span></label></div>
+                <div class="setting-row"><div>Easypaisa <small id="gwTxtEasypaisa"></small></div><label class="switch"><input type="checkbox" id="gwEasypaisa" data-gw="gwTxtEasypaisa"><span class="slider"></span></label></div>
+                <div class="setting-row"><div>SadaPay <small id="gwTxtSadapay"></small></div><label class="switch"><input type="checkbox" id="gwSadapay" data-gw="gwTxtSadapay"><span class="slider"></span></label></div>
+                <div class="setting-row"><div>Bank account <small id="gwTxtBank"></small></div><label class="switch"><input type="checkbox" id="gwBank" data-gw="gwTxtBank"><span class="slider"></span></label></div>
+                <div class="setting-row"><div>Cash on delivery / cash at restaurant <small id="gwTxtCod"></small></div><label class="switch"><input type="checkbox" id="gwCod" data-gw="gwTxtCod"><span class="slider"></span></label></div>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Save settings</button>
+        </form>
+      </section>
+
+      <!-- ACCOUNT -->
+      <section class="dash-section hidden" id="sec-account">
+        <div class="panel" style="max-width:520px">
+          <h3>My account</h3>
+          <div class="kv" id="accountInfo"></div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:16px 0">
+          <h3>Change password</h3>
+          <div class="form-alert hidden" id="pwAlert"></div>
+          <form id="passwordForm" novalidate>
+            <div class="form-group"><label for="pwCurrent">Current password</label><input class="input" type="password" id="pwCurrent" autocomplete="current-password"></div>
+            <div class="form-group"><label for="pwNew">New password</label><input class="input" type="password" id="pwNew" autocomplete="new-password"><div class="field-hint">At least 8 characters with a letter and a number.</div></div>
+            <button class="btn btn-primary" type="submit">Change password</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="/js/dashboard.js"></script>
+<script src="/js/account.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

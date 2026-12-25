@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory Dashboard</title>
+  <link rel="icon" href="/assets/images/logo-placeholder.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/office.css">
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="dash-main">
+    <header class="dash-top" id="topbar"></header>
+    <main class="dash-content">
+
+      <!-- OVERVIEW -->
+      <section class="dash-section" id="sec-overview">
+        <div class="stat-grid" id="invStats"><div class="loading">Loading…</div></div>
+        <div class="panel">
+          <div class="panel-head"><h3>⚠️ Low-stock alerts</h3><span class="muted small">refreshes automatically</span></div>
+          <div id="alertList"></div>
+        </div>
+        <div class="two-col">
+          <div class="panel"><h3>🍽️ Dishes hidden from the menu</h3><p class="muted small">These dishes are hidden automatically because an ingredient is not enough for one portion.</p><div id="blockedList"></div></div>
+          <div class="panel"><h3>⏳ Expiring within 7 days</h3><div id="expiringList"></div></div>
+        </div>
+      </section>
+
+      <!-- STOCK -->
+      <section class="dash-section hidden" id="sec-stock">
+        <div class="panel">
+          <div class="toolbar">
+            <input class="input grow" id="stSearch" placeholder="Search ingredient…" maxlength="50">
+            <select class="input" id="stFilter">
+              <option value="">All items</option><option value="low">Low stock</option><option value="out">Out of stock</option>
+              <option value="ok">OK</option><option value="expiring">Expiring or expired</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="addIngBtn" type="button">+ Add ingredient</button>
+            <button class="btn btn-outline btn-sm" id="printStockBtn" type="button">🖨️ Print stock list</button>
+          </div>
+          <div class="table-wrap"><table class="table">
+            <thead><tr><th>Ingredient</th><th>In stock</th><th>Level</th><th>Reorder at</th><th>Status</th><th>Supplier</th><th>Expiry</th><th>Actions</th></tr></thead>
+            <tbody id="stockBody"><tr><td colspan="8">Loading…</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- PURCHASES -->
+      <section class="dash-section hidden" id="sec-purchases">
+        <div class="two-col">
+          <div class="panel">
+            <h3>Record a purchase (restock)</h3>
+            <div class="form-alert error hidden" id="pAlert"></div>
+            <form id="purchaseForm" novalidate>
+              <div class="form-group"><label for="pIng">Ingredient</label><select class="input" id="pIng"></select></div>
+              <div class="form-row">
+                <div class="form-group"><label for="pQty">Quantity bought <span id="pUnit" class="muted"></span></label><input class="input" type="number" id="pQty" min="0" step="any"></div>
+                <div class="form-group"><label for="pCost">Cost per unit (Rs.)</label><input class="input" type="number" id="pCost" min="0" step="0.01" value="0"></div>
+              </div>
+              <div class="form-group"><label for="pSup">Supplier</label><select class="input" id="pSup"></select></div>
+              <div class="form-group"><label for="pExpiry">New expiry date (optional)</label><input class="input" type="date" id="pExpiry"></div>
+              <button class="btn btn-primary btn-block" type="submit">Add to stock</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3>Recent purchases</h3>
+            <div class="table-wrap"><table class="table">
+              <thead><tr><th>Date</th><th>Ingredient</th><th>Qty</th><th>Cost</th><th>Supplier</th></tr></thead>
+              <tbody id="purchaseBody"><tr><td colspan="5">Loading…</td></tr></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- USAGE AND WASTAGE -->
+      <section class="dash-section hidden" id="sec-usage">
+        <div class="two-col">
+          <div class="panel">
+            <h3>Record usage or wastage</h3>
+            <p class="muted small">Customer orders reduce stock automatically. Use this form for anything else.</p>
+            <div class="form-alert error hidden" id="uAlert"></div>
+            <form id="usageForm" novalidate>
+              <div class="form-group"><label for="uIng">Ingredient</label><select class="input" id="uIng"></select><div class="field-hint" id="uHint"></div></div>
+              <div class="radio-row" style="display:flex;gap:18px;margin-bottom:14px">
+                <label><input type="radio" name="uType" value="usage" checked> Used in the kitchen</label>
+                <label><input type="radio" name="uType" value="wastage"> Wasted / spoiled</label>
+              </div>
+              <div class="form-group"><label for="uQty">Quantity <span id="uUnit" class="muted"></span></label><input class="input" type="number" id="uQty" min="0" step="any"></div>
+              <div class="form-group"><label for="uNote">Reason / note</label><input class="input" id="uNote" maxlength="150" placeholder="Expired, spoiled, staff meal…"></div>
+              <button class="btn btn-primary btn-block" type="submit">Record</button>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Stock movements</h3>
+              <select class="input" id="mvType" style="width:auto">
+                <option value="">All</option><option value="order">Used in orders</option><option value="usage">Usage</option>
+                <option value="wastage">Wastage</option><option value="purchase">Purchases</option><option value="adjustment">Adjustments</option>
+              </select></div>
+            <div class="table-wrap"><table class="table">
+              <thead><tr><th>Time</th><th>Ingredient</th><th>Change</th><th>Type</th><th>Note</th></tr></thead>
+              <tbody id="moveBody"><tr><td colspan="5">Loading…</td></tr></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUPPLIERS -->
+      <section class="dash-section hidden" id="sec-suppliers">
+        <div class="panel">
+          <div class="panel-head"><h3>Suppliers</h3><button class="btn btn-primary btn-sm" id="addSupBtn" type="button">+ Add supplier</button></div>
+          <div class="table-wrap"><table class="table">
+            <thead><tr><th>Name</th><th>Contact</th><th>Phone</th><th>Email</th><th>Address</th><th>Items</th><th></th></tr></thead>
+            <tbody id="supBody"><tr><td colspan="7">Loading…</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="dash-section hidden" id="sec-reports">
+        <div class="panel">
+          <div class="panel-head"><h3>Stock reports</h3>
+            <div class="toolbar" style="margin:0">
+              <select class="input" id="rpDays"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select>
+              <button class="btn btn-outline btn-sm" id="rpPrintBtn" type="button">🖨️ Print</button>
+            </div></div>
+          <div id="reportBody"><div class="loading">Loading…</div></div>
+        </div>
+      </section>
+
+      <!-- ACCOUNT -->
+      <section class="dash-section hidden" id="sec-account">
+        <div class="panel" style="max-width:520px">
+          <h3>My account</h3>
+          <div class="kv" id="accountInfo"></div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:16px 0">
+          <h3>Change password</h3>
+          <div class="form-alert hidden" id="pwAlert"></div>
+          <form id="passwordForm" novalidate>
+            <div class="form-group"><label for="pwCurrent">Current password</label><input class="input" type="password" id="pwCurrent" autocomplete="current-password"></div>
+            <div class="form-group"><label for="pwNew">New password</label><input class="input" type="password" id="pwNew" autocomplete="new-password"><div class="field-hint">At least 8 characters with a letter and a number.</div></div>
+            <button class="btn btn-primary" type="submit">Change password</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="/js/dashboard.js"></script>
+<script src="/js/account.js"></script>
+<script src="/js/inventory.js"></script>
+</body>
+</html>

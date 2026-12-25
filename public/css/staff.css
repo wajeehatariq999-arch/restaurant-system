@@ -1,0 +1,45 @@
+/* public/css/staff.css  (loaded AFTER dashboard.css) */
+
+/* ---------- kitchen board ---------- */
+.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.board-col { background: #ece1d0; border-radius: var(--radius); padding: 12px; min-height: 180px; }
+.board-col > h3 { font: 700 15px var(--font); margin: 2px 4px 12px; display: flex; justify-content: space-between; align-items: center; }
+.count-pill { background: var(--dark); color: #fff; border-radius: 999px; padding: 1px 10px; font-size: 12px; }
+.kcard { background: #fff; border-radius: 12px; padding: 14px; box-shadow: var(--shadow); margin-bottom: 12px; border-left: 5px solid var(--primary); }
+.kcard.late { border-left-color: var(--danger); }
+.kcard-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 2px; }
+.timer { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.timer.late, .js-countdown.late { color: var(--danger); }
+.klines { list-style: none; padding: 0; margin: 10px 0; font-size: 14px; }
+.klines li { padding: 3px 0; border-bottom: 1px dashed #efe3d2; }
+.klines li em { display: block; font-size: 12px; color: var(--muted); }
+.knote { background: #fff4d6; border-radius: 8px; padding: 6px 10px; font-size: 13px; margin-bottom: 10px; }
+.col-empty { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 6px; }
+
+/* ---------- waiter ---------- */
+.type-pill { display: inline-block; background: var(--primary-soft); color: var(--primary-dark); padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.ready-card { border-left-color: var(--success); }
+.tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.tile { background: #fff; border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); border-top: 6px solid var(--success); }
+.tile.occupied { border-top-color: var(--primary); }
+.tile.booked { border-top-color: #d96a8a; }
+.tile h4 { font: 700 22px var(--font-head); margin: 0; }
+.tile .row-gap { margin-top: 10px; }
+.menu-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 4px; border-bottom: 1px solid #f4eadb; }
+.menu-row.off { opacity: .5; }
+.menu-list { max-height: 480px; overflow-y: auto; }
+.line-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid #f4eadb; font-size: 14px; }
+.radio-row { display: flex; gap: 18px; margin-bottom: 14px; flex-wrap: wrap; }
+.radio-row label { display: flex; gap: 6px; align-items: center; font-weight: 600; cursor: pointer; }
+
+/* ---------- rider ---------- */
+.delivery-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; margin-bottom: 16px; border-left: 6px solid var(--info); }
+.delivery-card.active { border-left-color: var(--primary); }
+.cod-box { background: #fff4d6; border: 2px dashed var(--warning); border-radius: 10px; padding: 8px 12px; margin: 10px 0; font-weight: 700; }
+.paid-box { background: #e6f6ec; border-radius: 10px; padding: 8px 12px; margin: 10px 0; font-weight: 600; color: #17703f; }
+.big-countdown { font: 700 20px var(--font); }
+.delivery-card .row-gap { margin-top: 12px; }
+#riderMap { height: 340px; }
+
+@media (max-width: 1100px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .board { grid-template-columns: 1fr; } }

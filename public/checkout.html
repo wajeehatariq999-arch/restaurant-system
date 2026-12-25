@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | Spice Garden Restaurant</title>
+  <link rel="icon" href="/assets/images/logo-placeholder.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/checkout.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body data-page="checkout">
+
+  <header id="site-header"></header>
+  <div class="weekend-banner hidden" id="weekendBanner"></div>
+
+  <main>
+    <section class="page-header">
+      <div class="container"><h1>Checkout</h1><p class="muted" style="margin:0">Confirm your details and place your order.</p></div>
+    </section>
+
+    <section class="section" style="padding-top:30px">
+      <div class="container">
+        <div id="stateBox"></div>
+
+        <div class="checkout-grid hidden" id="checkoutWrap">
+          <form id="checkoutForm" novalidate>
+
+            <div class="box">
+              <h3>1. How would you like your order?</h3>
+              <div class="type-cards" id="typeCards">
+                <label class="type-card"><input type="radio" name="orderType" value="delivery"><span class="ico">🛵</span>Home delivery<small>Delivered to your door</small></label>
+                <label class="type-card"><input type="radio" name="orderType" value="takeaway"><span class="ico">🥡</span>Takeaway<small>Pick up at the restaurant</small></label>
+                <label class="type-card"><input type="radio" name="orderType" value="dine_in"><span class="ico">🍽️</span>Dine-in<small>Eat at your table</small></label>
+              </div>
+            </div>
+
+            <div class="box">
+              <h3>2. Your details</h3>
+              <div class="form-row">
+                <div class="form-group"><label for="cName">Full name</label><input class="input" id="cName" maxlength="100"></div>
+                <div class="form-group"><label for="cPhone">Mobile number</label><input class="input" id="cPhone" type="tel" maxlength="20" placeholder="03001234567"></div>
+              </div>
+
+              <div id="tableBox" class="hidden form-group">
+                <label for="cTable">Your table number</label>
+                <select class="input" id="cTable"></select>
+                <div class="field-hint">Sit at a table first, then select its number here.</div>
+              </div>
+
+              <div id="addressBox" class="hidden">
+                <div class="form-group"><label for="cAddress">Delivery address</label><input class="input" id="cAddress" maxlength="255" placeholder="House no, street, area, city"></div>
+                <div class="row-gap" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                  <button class="btn btn-outline btn-sm" type="button" id="locateBtn">📍 Use my current location</button>
+                  <span class="field-hint" id="pinText">Optional: click the map to drop a pin so your rider finds you easily.</span>
+                </div>
+                <div id="pickMap" class="pick-map"></div>
+              </div>
+
+              <div class="form-group" style="margin-top:16px"><label for="cNotes">Order note (optional)</label><input class="input" id="cNotes" maxlength="255" placeholder="Less spicy, no onions, ring the bell…"></div>
+            </div>
+
+            <div class="box">
+              <h3>3. Payment</h3>
+              <div id="payOptions"></div>
+              <div id="payDemo"></div>
+            </div>
+
+            <div class="form-alert error hidden" id="formAlert"></div>
+            <button class="btn btn-primary btn-block" id="placeBtn" type="submit">Place order</button>
+          </form>
+
+          <aside class="box summary" id="summaryBox"></aside>
+        </div>
+
+        <div id="successBox" class="hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

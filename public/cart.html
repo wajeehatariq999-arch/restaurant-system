@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Cart | Spice Garden Restaurant</title>
+  <link rel="icon" href="/assets/images/logo-placeholder.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/checkout.css">
+</head>
+<body data-page="cart">
+
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-header">
+      <div class="container"><h1>Your Cart</h1><p class="muted" style="margin:0">Review your items before checkout.</p></div>
+    </section>
+    <section class="section" style="padding-top:30px">
+      <div class="container">
+        <div class="checkout-grid">
+          <div class="box" id="cartPageList"></div>
+          <aside class="box summary" id="cartPageSummary"></aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/app.js"></script>
+  <script>
+    // Uses the shared cart code from app.js (the + / − / ✕ buttons are handled there)
+    (async function () {
+      await Rms.ready;
+      const info = Rms.state.info;
+
+      function render() {
+        const cart = Rms.getCart();
+        const list = document.getElementById('cartPageList');
+        const sum = document.getElementById('cartPageSummary');
+        if (!cart.length) {
+          list.innerHTML = '<div class="empty-state"><div class="big">🛒</div><p>Your cart is empty.</p><a class="btn btn-primary" href="/menu.html">Browse the menu</a></div>';
+          sum.innerHTML = '';
+          return;
+        }
+        list.innerHTML = cart.map((i) => `
+          <div class="cart-page-row">
+            <img src="${Rms.esc(i.image_url || '/assets/images/placeholder.svg')}" alt="${Rms.esc(i.name)}">
+            <div><strong>${Rms.esc(i.name)}</strong><div class="muted small">${Rms.money(i.price)} each</div></div>
+            <div class="qty"><button data-qty="-1" data-id="${i.id}">−</button><span>${i.qty}</span><button data-qty="1" data-id="${i.id}">+</button></div>
+            <strong>${Rms.money(i.price * i.qty)}</strong>
+            <button class="icon-btn" data-remove="${i.id}" aria-label="Remove">✕</button>
+          </div>`).join('');
+
+        const subtotal = Rms.cartSubtotal();
+        const pct = info.discount_percent_today || 0;
+        const discount = Math.round(subtotal * pct) / 100;
+        sum.innerHTML = `
+          <h3>Summary</h3>
+          <div class="summary-line"><span>Subtotal</span><span>${Rms.money(subtotal)}</span></div>
+          ${pct ? `<div class="summary-line discount"><span>Weekend discount (${pct}%)</span><span>− ${Rms.money(discount)}</span></div>` : ''}
+          <div class="summary-line total"><span>Estimated total</span><span>${Rms.money(subtotal - discount)}</span></div>
+          <p class="field-hint">Tax and delivery fee are added at checkout.</p>
+          <a class="btn btn-primary btn-block" href="/checkout.html">Proceed to Checkout</a>
+          <a class="btn btn-outline btn-block btn-sm" style="margin-top:8px" href="/menu.html">Add more items</a>`;
+      }
+      document.addEventListener('cart:changed', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

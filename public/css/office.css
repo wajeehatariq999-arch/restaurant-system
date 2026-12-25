@@ -1,0 +1,40 @@
+/* public/css/office.css  (loaded AFTER dashboard.css) */
+
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.toolbar .input { width: auto; min-width: 140px; }
+.toolbar .grow { flex: 1; min-width: 200px; }
+
+a.stat-card { display: block; color: inherit; transition: transform .15s; }
+a.stat-card:hover { transform: translateY(-3px); }
+.stat-card.warn { border-left-color: var(--warning); }
+.stat-card.bad { border-left-color: var(--danger); }
+.stat-card.good { border-left-color: var(--success); }
+.stat-card small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+.table td .btn-sm { padding: 5px 11px; font-size: 12px; }
+.tbl-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.num-right { text-align: right; }
+
+.group-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--primary-soft); border-radius: 10px; padding: 10px 14px; margin: 16px 0 4px; }
+.group-head:first-child { margin-top: 0; }
+
+.level { height: 7px; width: 90px; background: #eadfce; border-radius: 4px; overflow: hidden; }
+.level span { display: block; height: 100%; border-radius: 4px; }
+.level .ok { background: var(--success); }
+.level .low { background: var(--warning); }
+.level .out { background: var(--danger); }
+
+.pos { color: var(--success); font-weight: 700; }
+.neg { color: var(--danger); font-weight: 700; }
+
+.check-ok { background: #e6f6ec; color: #17703f; border-radius: 10px; padding: 10px 14px; font-weight: 600; }
+.check-todo { background: #fff4d6; color: #8a6500; border-radius: 10px; padding: 10px 14px; font-weight: 600; margin-bottom: 8px; }
+
+.report-sheet { font-family: Arial, sans-serif; font-size: 13px; color: #000; }
+.report-sheet h2 { font-family: Arial, sans-serif; margin-bottom: 2px; }
+.report-sheet table { width: 100%; border-collapse: collapse; margin: 8px 0 18px; }
+.report-sheet th, .report-sheet td { border: 1px solid #999; padding: 5px 8px; text-align: left; }
+.report-sheet th { background: #eee; }
+
+@media (max-width: 700px) { .toolbar .input { width: 100%; } }

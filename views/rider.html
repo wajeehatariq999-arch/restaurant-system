@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deliveries | Rider Dashboard</title>
+  <link rel="icon" href="/assets/images/logo-placeholder.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/staff.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="dash-main">
+    <header class="dash-top" id="topbar"></header>
+    <main class="dash-content">
+
+      <!-- DELIVERIES -->
+      <section class="dash-section" id="sec-deliveries">
+        <div class="stat-grid" id="riderStats"></div>
+        <div id="myDeliveries"><div class="loading">Loading…</div></div>
+
+        <div class="panel hidden" id="mapPanel">
+          <div class="panel-head"><h3>🗺️ Live map</h3><span class="muted small" id="mapNote"></span></div>
+          <div id="riderMap" class="map-box"></div>
+        </div>
+
+        <div class="panel hidden" id="availablePanel">
+          <h3>📦 Available deliveries (nobody has taken them yet)</h3>
+          <div id="availableList"></div>
+        </div>
+      </section>
+
+      <!-- HISTORY -->
+      <section class="dash-section hidden" id="sec-history">
+        <div class="panel">
+          <h3>My delivery history</h3>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Order</th><th>Result</th><th>Address</th><th>Total</th><th>Cash collected</th><th>Handed to billing</th><th>Time</th></tr></thead>
+              <tbody id="historyBody"><tr><td colspan="7">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACCOUNT -->
+      <section class="dash-section hidden" id="sec-account">
+        <div class="panel" style="max-width:520px">
+          <h3>My account</h3>
+          <div class="kv" id="accountInfo"></div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:16px 0">
+          <h3>Change password</h3>
+          <div class="form-alert hidden" id="pwAlert"></div>
+          <form id="passwordForm" novalidate>
+            <div class="form-group"><label for="pwCurrent">Current password</label><input class="input" type="password" id="pwCurrent" autocomplete="current-password"></div>
+            <div class="form-group"><label for="pwNew">New password</label><input class="input" type="password" id="pwNew" autocomplete="new-password"><div class="field-hint">At least 8 characters with a letter and a number.</div></div>
+            <button class="btn btn-primary" type="submit">Change password</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/js/dashboard.js"></script>
+<script src="/js/account.js"></script>
+<script src="/js/rider.js"></script>
+</body>
+</html>

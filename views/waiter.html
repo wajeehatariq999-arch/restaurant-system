@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Floor | Waiter Dashboard</title>
+  <link rel="icon" href="/assets/images/logo-placeholder.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/staff.css">
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="dash-main">
+    <header class="dash-top" id="topbar"></header>
+    <main class="dash-content">
+
+      <!-- ORDERS -->
+      <section class="dash-section" id="sec-orders">
+        <div class="stat-grid" id="waiterStats"></div>
+        <div class="panel">
+          <div class="panel-head"><h3>✅ Ready now: serve or hand over</h3><span class="muted small">refreshes automatically</span></div>
+          <div id="readyList"><div class="loading">Loading…</div></div>
+        </div>
+        <div class="panel">
+          <h3>👨‍🍳 Still in the kitchen</h3>
+          <div id="kitchenList"></div>
+        </div>
+      </section>
+
+      <!-- TABLES -->
+      <section class="dash-section hidden" id="sec-tables">
+        <div class="panel">
+          <div class="panel-head"><h3>Tables</h3><span class="muted small">green = free · orange = occupied · pink = booked</span></div>
+          <div class="tile-grid" id="tileGrid"><div class="loading">Loading…</div></div>
+        </div>
+        <div class="panel">
+          <h3>📅 Today's reservations</h3>
+          <div id="todayRes"></div>
+        </div>
+      </section>
+
+      <!-- NEW ORDER -->
+      <section class="dash-section hidden" id="sec-neworder">
+        <div class="two-col">
+          <div class="panel">
+            <h3>Menu</h3>
+            <div class="form-row" style="margin-bottom:10px">
+              <input class="input" id="noSearch" placeholder="Search dish…" maxlength="50">
+              <select class="input" id="noCat"><option value="">All categories</option></select>
+            </div>
+            <div class="menu-list" id="noMenu"><div class="loading">Loading…</div></div>
+          </div>
+          <div class="panel">
+            <h3>Order for a customer in the restaurant</h3>
+            <div class="form-alert error hidden" id="noAlert"></div>
+            <div class="radio-row">
+              <label><input type="radio" name="noType" value="dine_in" checked> 🍽️ Dine-in</label>
+              <label><input type="radio" name="noType" value="takeaway"> 🥡 Takeaway</label>
+            </div>
+            <div class="form-group" id="noTableBox"><label for="noTable">Table</label><select class="input" id="noTable"></select></div>
+            <div class="form-row">
+              <div class="form-group"><label for="noName">Customer name (optional)</label><input class="input" id="noName" maxlength="100" placeholder="Walk-in customer"></div>
+              <div class="form-group"><label for="noPhone">Phone (optional)</label><input class="input" id="noPhone" maxlength="20" placeholder="03001234567"></div>
+            </div>
+            <div id="noLines"></div>
+            <div class="form-group" style="margin-top:12px"><label for="noNotes">Note for the kitchen (optional)</label><input class="input" id="noNotes" maxlength="255" placeholder="No onions, extra spicy…"></div>
+            <div id="noTotals"></div>
+            <button class="btn btn-primary btn-block" id="noSend" type="button" style="margin-top:12px">Send to kitchen</button>
+            <p class="field-hint">The customer pays cash at the counter. The billing staff will record the payment.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACCOUNT -->
+      <section class="dash-section hidden" id="sec-account">
+        <div class="panel" style="max-width:520px">
+          <h3>My account</h3>
+          <div class="kv" id="accountInfo"></div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:16px 0">
+          <h3>Change password</h3>
+          <div class="form-alert hidden" id="pwAlert"></div>
+          <form id="passwordForm" novalidate>
+            <div class="form-group"><label for="pwCurrent">Current password</label><input class="input" type="password" id="pwCurrent" autocomplete="current-password"></div>
+            <div class="form-group"><label for="pwNew">New password</label><input class="input" type="password" id="pwNew" autocomplete="new-password"><div class="field-hint">At least 8 characters with a letter and a number.</div></div>
+            <button class="btn btn-primary" type="submit">Change password</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="/js/dashboard.js"></script>
+<script src="/js/account.js"></script>
+<script src="/js/waiter.js"></script>
+</body>
+</html>

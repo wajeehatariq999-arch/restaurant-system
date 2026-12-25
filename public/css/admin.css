@@ -1,0 +1,32 @@
+/* public/css/admin.css  (loaded AFTER office.css) */
+
+/* ---------- bar chart ---------- */
+.bars { display: flex; align-items: flex-end; gap: 6px; height: 190px; padding: 6px 0 0; overflow-x: auto; }
+.bar-col { flex: 1; min-width: 26px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.bar { width: 100%; max-width: 46px; background: var(--primary); border-radius: 6px 6px 0 0; min-height: 2px; }
+.bar-val { font-size: 10px; color: var(--muted); margin-bottom: 3px; white-space: nowrap; }
+.bar-lbl { font-size: 11px; color: var(--muted); margin-top: 5px; height: 16px; white-space: nowrap; }
+
+.meter { height: 8px; background: #eadfce; border-radius: 4px; overflow: hidden; min-width: 80px; }
+.meter span { display: block; height: 100%; background: var(--primary); border-radius: 4px; }
+
+/* ---------- small helpers ---------- */
+.thumb { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; background: var(--primary-soft); }
+.cell-flex { display: flex; align-items: center; gap: 10px; }
+a.check-todo { display: block; color: #8a6500; }
+a.check-todo:hover { background: #ffecb5; }
+.recipe-row { display: grid; grid-template-columns: 1fr 110px 50px 34px; gap: 8px; align-items: center; margin-bottom: 8px; }
+.star-on { color: #f5a623; }
+
+/* ---------- on/off switch ---------- */
+.switch { position: relative; display: inline-block; width: 46px; height: 26px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+.slider { position: absolute; inset: 0; background: #d8cbb8; border-radius: 26px; cursor: pointer; transition: .2s; }
+.slider::before { content: ''; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; }
+.switch input:checked + .slider { background: var(--success); }
+.switch input:checked + .slider::before { transform: translateX(20px); }
+.setting-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 11px 0; border-bottom: 1px solid #f4eadb; }
+.setting-row:last-child { border-bottom: none; }
+.setting-row small { display: block; color: var(--muted); }
+
+@media (max-width: 600px) { .recipe-row { grid-template-columns: 1fr 90px 40px 30px; } }

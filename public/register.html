@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account | Spice Garden Restaurant</title>
+  <link rel="icon" href="/assets/images/logo-placeholder.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="register">
+
+  <header id="site-header"></header>
+
+  <main class="auth-section">
+    <div class="container">
+      <div class="auth-card">
+        <div class="auth-side">
+          <h2>Join us today</h2>
+          <p>Create a free customer account and enjoy:</p>
+          <ul>
+            <li>Fast ordering with saved address</li>
+            <li>Order history and one-click reorder</li>
+            <li>Live rider tracking</li>
+            <li>Table reservations</li>
+            <li><span data-weekend-percent>40</span>% weekend discount applied automatically</li>
+          </ul>
+        </div>
+
+        <div class="auth-form">
+          <h1>Create account</h1>
+          <p class="muted">Customer registration. (Staff accounts are created by the admin.)</p>
+
+          <div class="form-alert error hidden" id="formAlert"></div>
+
+          <form id="registerForm" novalidate>
+            <div class="form-row">
+              <div class="form-group"><label for="first_name">First name</label><input class="input" id="first_name" autocomplete="given-name" maxlength="50" required></div>
+              <div class="form-group"><label for="last_name">Last name</label><input class="input" id="last_name" autocomplete="family-name" maxlength="50" required></div>
+            </div>
+            <div class="form-group"><label for="email">Email</label><input class="input" type="email" id="email" autocomplete="email" maxlength="120" required></div>
+            <div class="form-group">
+              <label for="phone">Mobile number</label>
+              <input class="input" type="tel" id="phone" autocomplete="tel" placeholder="03001234567" maxlength="20" required>
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <div class="input-wrap">
+                <input class="input" type="password" id="password" autocomplete="new-password" maxlength="72" required>
+                <button type="button" class="toggle-pass" data-toggle="password">Show</button>
+              </div>
+              <div class="strength"><span id="strengthBar"></span></div>
+              <div class="field-hint" id="strengthText">At least 8 characters with a letter and a number.</div>
+            </div>
+            <div class="form-group">
+              <label for="confirm">Confirm password</label>
+              <input class="input" type="password" id="confirm" autocomplete="new-password" maxlength="72" required>
+            </div>
+            <label class="check-row">
+              <input type="checkbox" id="terms">
+              <span>I accept the <a href="/policy.html#privacy" target="_blank">Privacy Policy</a>, <a href="/policy.html#terms" target="_blank">Terms and Conditions</a> and <a href="/policy.html#cookies" target="_blank">Cookie Policy</a>.</span>
+            </label>
+            <button class="btn btn-primary btn-block" type="submit" id="registerBtn">Create account</button>
+          </form>
+
+          <div class="auth-links">Already have an account? <a href="/login.html">Log in</a></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
