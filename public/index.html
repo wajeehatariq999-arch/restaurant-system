@@ -16,6 +16,11 @@
   <main>
     <!-- HERO -->
     <section class="hero">
+            <span class="float-food">🍕</span>
+      <span class="float-food">🍔</span>
+      <span class="float-food">🍦</span>
+      <span class="float-food">🍗</span>
+      <span class="float-food">🥤</span>
       <div class="container">
         <span class="hero-badge" id="heroStatus">Welcome</span>
         <h1>Delicious food, served fresh to your table or your door</h1>
@@ -41,7 +46,7 @@
     <!-- CATEGORIES -->
     <section class="section" id="categories">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="eyebrow">Our Menu</span>
           <h2>Explore Food Categories</h2>
           <p class="muted">From crispy fast food to traditional favourites and sweet treats.</p>
@@ -54,7 +59,7 @@
 <!-- FEATURED -->
 <section class="section section-alt" id="featured">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">Chef's Picks</span>
       <h2>Featured Dishes</h2>
       <p class="muted">Our most loved dishes, cooked fresh when you order.</p>
@@ -90,25 +95,54 @@
 
 
     <!-- HOW IT WORKS -->
-    <section class="section">
+    <section class="section deco dots">
       <div class="container">
-        <div class="section-head"><span class="eyebrow">Simple &amp; Fast</span><h2>How It Works</h2></div>
-        <div class="steps">
-          <div class="step"><div class="num">1</div><h4>Choose</h4><p>Pick your favourite dishes from the menu and add them to the cart.</p></div>
-          <div class="step"><div class="num">2</div><h4>Order &amp; Pay</h4><p>Select dine-in, takeaway or delivery and pay online or in cash.</p></div>
-          <div class="step"><div class="num">3</div><h4>We Cook</h4><p>Our chef prepares your food fresh and the team hands it over.</p></div>
-          <div class="step"><div class="num">4</div><h4>Enjoy</h4><p>Track your rider live, enjoy your food and leave feedback.</p></div>
+        <div class="section-head reveal"><span class="eyebrow">Simple &amp; Fast</span><h2>How It Works</h2>
+          <p class="muted">Four easy steps from your craving to your doorstep.</p></div>
+        <div class="how-steps">
+          <div class="how-card reveal" style="--d:0s"><span class="how-num">1</span><div class="how-ico">🍔</div><h4>Choose</h4><p>Pick your favourite dishes from the menu and add them to the cart.</p></div>
+          <div class="how-card reveal" style="--d:.15s"><span class="how-num">2</span><div class="how-ico">💳</div><h4>Order &amp; Pay</h4><p>Select dine-in, takeaway or delivery and pay online or in cash.</p></div>
+          <div class="how-card reveal" style="--d:.3s"><span class="how-num">3</span><div class="how-ico">👨‍🍳</div><h4>We Cook</h4><p>Our chef prepares your food fresh and the team hands it over.</p></div>
+          <div class="how-card reveal" style="--d:.45s"><span class="how-num">4</span><div class="how-ico">🛵</div><h4>Enjoy</h4><p>Track your rider live, enjoy your food and leave feedback.</p></div>
         </div>
       </div>
     </section>
 
+    <!-- STATS -->
+    <section class="stats-band">
+      <div class="container stats-grid">
+        <div class="stat-item reveal"><div class="big-num" data-count-src="items">0</div><span>Delicious dishes</span></div>
+        <div class="stat-item reveal" style="--d:.1s"><div class="big-num" data-count-src="cats">0</div><span>Food categories</span></div>
+        <div class="stat-item reveal" style="--d:.2s"><div class="big-num" data-count-src="rating">0</div><span>Average rating</span></div>
+        <div class="stat-item reveal" style="--d:.3s"><div class="big-num" data-count="7" data-suffix=" days">0</div><span>Open every week</span></div>
+      </div>
+    </section>
+
     <!-- PAYMENTS -->
-    <section class="section section-alt">
+    <section class="section section-alt deco">
       <div class="container">
-        <div class="section-head"><span class="eyebrow">Easy Payments</span><h2>Pay The Way You Like</h2></div>
-        <div class="pay-row">
-          <span class="pay-chip">JazzCash</span><span class="pay-chip">Easypaisa</span><span class="pay-chip">SadaPay</span>
-          <span class="pay-chip">Bank Account</span><span class="pay-chip">Cash on Delivery</span>
+        <div class="section-head reveal"><span class="eyebrow">Easy Payments</span><h2>Pay The Way You Like</h2>
+          <p class="muted">Wallets, bank or cash. Whatever is easiest for you.</p></div>
+      </div>
+      <div class="marquee reveal">
+        <div class="marquee-track">
+          <div class="pay-card" style="--c:#e4262c"><i>📱</i>JazzCash</div>
+          <div class="pay-card" style="--c:#2e9b4f"><i>📱</i>Easypaisa</div>
+          <div class="pay-card" style="--c:#16a39a"><i>💠</i>SadaPay</div>
+          <div class="pay-card" style="--c:#2f7fd1"><i>🏦</i>Bank Account</div>
+          <div class="pay-card" style="--c:#e67e22"><i>💵</i>Cash on Delivery</div>
+          <div class="pay-card" style="--c:#e4262c" aria-hidden="true"><i>📱</i>JazzCash</div>
+          <div class="pay-card" style="--c:#2e9b4f" aria-hidden="true"><i>📱</i>Easypaisa</div>
+          <div class="pay-card" style="--c:#16a39a" aria-hidden="true"><i>💠</i>SadaPay</div>
+          <div class="pay-card" style="--c:#2f7fd1" aria-hidden="true"><i>🏦</i>Bank Account</div>
+          <div class="pay-card" style="--c:#e67e22" aria-hidden="true"><i>💵</i>Cash on Delivery</div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="trust-row">
+          <div class="trust reveal"><b>🔒</b><strong>Safe &amp; Secure</strong><small>Your details are protected</small></div>
+          <div class="trust reveal" style="--d:.15s"><b>⚡</b><strong>Quick Checkout</strong><small>Order in just a few clicks</small></div>
+          <div class="trust reveal" style="--d:.3s"><b>🧾</b><strong>Instant Bill</strong><small>Printable receipt for every order</small></div>
         </div>
       </div>
     </section>
@@ -116,7 +150,7 @@
     <!-- REVIEWS -->
     <section class="section" id="reviews">
       <div class="container">
-        <div class="section-head"><span class="eyebrow">Testimonials</span><h2>What Our Customers Say</h2></div>
+        <div class="section-head reveal"><span class="eyebrow">Testimonials</span><h2>What Our Customers Say</h2></div>
         <div class="rating-summary" id="ratingSummary"></div>
         <div class="grid-reviews" id="reviewGrid"><div class="loading">Loading reviews…</div></div>
       </div>
@@ -136,5 +170,6 @@
 
   <script src="/js/app.js"></script>
   <script src="/js/home.js"></script>
+  <script src="/js/effects.js"></script>
 </body>
 </html>
